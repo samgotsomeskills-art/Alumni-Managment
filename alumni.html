@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roots&Wings - Building Bridges Across Generations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2832&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card {
+            transition: all 0.3s ease-in-out;
+            transform-style: preserve-3d;
+        }
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .btn-grad {
+            background-image: linear-gradient(to right, #4776E6 0%, #8E54E9  51%, #4776E6  100%);
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: white;            
+        }
+        .btn-grad:hover {
+            background-position: right center;
+        }
+        .modal {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a202c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <!-- Landing Page -->
+    <main id="landingPage" class="relative min-h-screen hero-bg flex flex-col">
+        <header class="sticky top-0 left-0 w-full p-6 z-20 bg-gray-900/50 backdrop-blur-sm">
+            <nav class="container mx-auto flex justify-between items-center">
+                <div class="text-3xl font-playfair tracking-wider">Roots&Wings</div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 text-lg">
+                    <a href="#landingPage" class="hover:text-blue-400 transition-colors">Home</a>
+                    <a href="#" onclick="showLogin('Student')" class="hover:text-purple-400 transition-colors">Student</a>
+                    <a href="#" onclick="showLogin('Alumni')" class="hover:text-indigo-400 transition-colors">Alumni</a>
+                    <a href="#" onclick="showLogin('University')" class="hover:text-red-400 transition-colors">University</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white focus:outline-none">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu absolute top-full left-0 w-full bg-gray-800 md:hidden transform -translate-y-full opacity-0 -z-10">
+                <a href="#landingPage" class="block text-center py-4 text-lg hover:bg-gray-700 transition-colors">Home</a>
+                <a href="#" onclick="showLogin('Student'); toggleMobileMenu();" class="block text-center py-4 text-lg hover:bg-gray-700 transition-colors">Student</a>
+                <a href="#" onclick="showLogin('Alumni'); toggleMobileMenu();" class="block text-center py-4 text-lg hover:bg-gray-700 transition-colors">Alumni</a>
+                <a href="#" onclick="showLogin('University'); toggleMobileMenu();" class="block text-center py-4 text-lg hover:bg-gray-700 transition-colors">University</a>
+            </div>
+        </header>
+
+        <!-- Main Content Wrapper -->
+        <div class="flex-grow flex flex-col items-center justify-center p-4 sm:p-6 md:p-8">
+            <div class="text-center slide-up">
+                <h1 class="text-5xl md:text-7xl font-playfair mb-4 leading-tight">Building Bridges Across Generations</h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">Connect, grow, and thrive with alumni from around the world. Choose your path to get started.</p>
+            </div>
+
+            <div class="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full max-w-6xl">
+                <!-- Alumni Card -->
+                <div class="card bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 text-center border border-gray-700 slide-up" style="animation-delay: 0.2s;">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center">
+                            <svg class="w-10 h-10 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21v-1a6 6 0 00-5.197-5.803"></path></svg>
+                        </div>
+                    </div>
+                    <h2 class="text-3xl font-playfair mb-2">Alumni</h2>
+                    <p class="text-gray-400 mb-6">Connect with fellow graduates and expand your professional network.</p>
+                    <button onclick="showSignup('Alumni')" class="btn-grad font-bold py-3 px-8 rounded-lg w-full mb-3">Sign Up</button>
+                    <button onclick="showLogin('Alumni')" class="bg-gray-700 hover:bg-gray-600 font-bold py-3 px-8 rounded-lg w-full transition-colors">Login</button>
+                </div>
+
+                <!-- Student Card -->
+                <div class="card bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 text-center border border-gray-700 slide-up" style="animation-delay: 0.4s;">
+                     <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 bg-purple-500/20 rounded-full flex items-center justify-center">
+                            <svg class="w-10 h-10 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222 4 2.222V20M1 14.558V11.5l5.083-2.824"></path></svg>
+                        </div>
+                    </div>
+                    <h2 class="text-3xl font-playfair mb-2">Student</h2>
+                    <p class="text-gray-400 mb-6">Access mentorship, find opportunities, and prepare for your future career.</p>
+                    <button onclick="showSignup('Student')" class="btn-grad font-bold py-3 px-8 rounded-lg w-full mb-3" style="background-image: linear-gradient(to right, #8E54E9 0%, #FF512F 51%, #8E54E9 100%)">Sign Up</button>
+                    <button onclick="showLogin('Student')" class="bg-gray-700 hover:bg-gray-600 font-bold py-3 px-8 rounded-lg w-full transition-colors">Login</button>
+                </div>
+
+                <!-- University Card -->
+                <div class="card bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 text-center border border-gray-700 slide-up" style="animation-delay: 0.6s;">
+                     <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 bg-red-500/20 rounded-full flex items-center justify-center">
+                            <svg class="w-10 h-10 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        </div>
+                    </div>
+                    <h2 class="text-3xl font-playfair mb-2">University</h2>
+                    <p class="text-gray-400 mb-6">Manage alumni relations, track engagement, and foster institutional growth.</p>
+                    <button onclick="showSignup('University')" class="btn-grad font-bold py-3 px-8 rounded-lg w-full mb-3" style="background-image: linear-gradient(to right, #DD5E89 0%, #F7BB97 51%, #DD5E89 100%)">Sign Up</button>
+                    <button onclick="showLogin('University')" class="bg-gray-700 hover:bg-gray-600 font-bold py-3 px-8 rounded-lg w-full transition-colors">Login</button>
+                </div>
+            </div>
+        </div>
+        <footer class="w-full p-6 text-center text-gray-400">
+            © 2025 Roots&Wings. Building stronger alumni communities worldwide.
+        </footer>
+    </main>
+
+    <!-- Student Dashboard -->
+    <section id="studentDashboard" class="hidden min-h-screen bg-gray-900 p-4 md:p-8 fade-in">
+        <div class="container mx-auto">
+            <header class="flex justify-between items-center mb-8">
+                <h1 class="text-4xl font-playfair">Student Dashboard</h1>
+                <button onclick="logout()" class="bg-red-600 hover:bg-red-700 font-bold py-2 px-6 rounded-lg transition-colors">Logout</button>
+            </header>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column: Charts -->
+                <div class="lg:col-span-2 space-y-8">
+                    <div class="bg-gray-800 rounded-2xl p-6">
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-300">Placement Success Rate</h2>
+                        <canvas id="placementChart"></canvas>
+                    </div>
+                    <div class="bg-gray-800 rounded-2xl p-6">
+                        <h2 class="text-2xl font-semibold mb-4 text-blue-300">Alumni Engagement by Industry</h2>
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right Column: Chatbot -->
+                <div class="bg-gray-800 rounded-2xl flex flex-col h-[70vh]">
+                    <div class="p-4 border-b border-gray-700">
+                        <h2 class="text-xl font-semibold text-center text-green-300">Career Guidance Bot</h2>
+                    </div>
+                    <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+                        <!-- Chat Messages Appear Here -->
+                        <div class="flex">
+                            <div class="bg-green-500/20 text-green-200 p-3 rounded-lg max-w-xs">
+                                Hello! I'm your AI career assistant. How can I help you today? Ask me about resumes, interviews, or career paths!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 border-t border-gray-700">
+                        <div class="flex items-center">
+                            <input type="text" id="chat-input" placeholder="Type your message..." class="w-full bg-gray-700 rounded-l-lg p-3 focus:outline-none focus:ring-2 focus:ring-green-500 text-white">
+                            <button onclick="sendMessage()" class="bg-green-600 hover:bg-green-700 p-3 rounded-r-lg">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alumni Dashboard (Placeholder) -->
+    <section id="alumniDashboard" class="hidden min-h-screen bg-gray-900 flex items-center justify-center p-8 fade-in">
+        <div class="text-center">
+            <h1 class="text-5xl font-playfair mb-4">Welcome, Alumni!</h1>
+            <p class="text-xl text-gray-400 mb-8">This is your dedicated space. Features like event management, mentorship programs, and networking directories are coming soon!</p>
+            <button onclick="logout()" class="bg-red-600 hover:bg-red-700 font-bold py-3 px-8 rounded-lg transition-colors">Logout</button>
+        </div>
+    </section>
+
+    <!-- University Dashboard (Placeholder) -->
+    <section id="universityDashboard" class="hidden min-h-screen bg-gray-900 flex items-center justify-center p-8 fade-in">
+        <div class="text-center">
+            <h1 class="text-5xl font-playfair mb-4">University Admin Portal</h1>
+            <p class="text-xl text-gray-400 mb-8">Manage your institution's alumni network, view powerful analytics, and drive engagement. Full dashboard coming soon.</p>
+            <button onclick="logout()" class="bg-red-600 hover:bg-red-700 font-bold py-3 px-8 rounded-lg transition-colors">Logout</button>
+        </div>
+    </section>
+
+    <!-- Modal for Login/Signup -->
+    <div id="authModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 hidden modal opacity-0 transform scale-95">
+        <div id="authCard" class="bg-gray-800 rounded-2xl w-full max-w-md p-8 border border-gray-700 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 id="modalTitle" class="text-3xl font-playfair text-center mb-2">Login</h2>
+            <p id="modalSubtitle" class="text-center text-gray-400 mb-8">Welcome back, <span id="userType" class="font-semibold text-white">User</span>!</p>
+
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div id="nameField" class="mb-4 hidden">
+                    <label for="name" class="block text-gray-400 mb-2">Full Name</label>
+                    <input type="text" id="name" name="name" class="w-full bg-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white">
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-400 mb-2">Email Address</label>
+                    <input type="email" id="email" name="email" required class="w-full bg-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white">
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-400 mb-2">Password</label>
+                    <input type="password" id="password" name="password" required class="w-full bg-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white">
+                </div>
+                <button type="submit" id="formSubmitButton" class="btn-grad font-bold py-3 px-8 rounded-lg w-full text-lg">Login</button>
+            </form>
+
+            <p class="text-center text-gray-500 mt-6">
+                <span id="formToggleText">Don't have an account?</span>
+                <a href="#" id="formToggleButton" onclick="toggleForm()" class="font-semibold text-purple-400 hover:underline">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // State variables
+        let currentForm = 'login'; // 'login' or 'signup'
+        let currentUserType = ''; // 'Student', 'Alumni', 'University'
+
+        // DOM elements
+        const modal = document.getElementById('authModal');
+        const authCard = document.getElementById('authCard');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const userTypeSpan = document.getElementById('userType');
+        const nameField = document.getElementById('nameField');
+        const formSubmitButton = document.getElementById('formSubmitButton');
+        const formToggleText = document.getElementById('formToggleText');
+        const formToggleButton = document.getElementById('formToggleButton');
+        
+        const landingPage = document.getElementById('landingPage');
+        const studentDashboard = document.getElementById('studentDashboard');
+        const alumniDashboard = document.getElementById('alumniDashboard');
+        const universityDashboard = document.getElementById('universityDashboard');
+
+        // Modal functions
+        function showModal(formType, userType) {
+            currentForm = formType;
+            currentUserType = userType;
+            updateModalUI();
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'scale-95');
+                authCard.classList.remove('transform', 'scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'scale-95');
+            authCard.classList.add('transform', 'scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function showLogin(userType) {
+            showModal('login', userType);
+        }
+
+        function showSignup(userType) {
+            showModal('signup', userType);
+        }
+
+        function toggleForm() {
+            currentForm = (currentForm === 'login') ? 'signup' : 'login';
+            updateModalUI();
+        }
+
+        function updateModalUI() {
+            if (currentForm === 'login') {
+                modalTitle.textContent = 'Login';
+                modalSubtitle.innerHTML = `Welcome back, <span class="font-semibold text-white">${currentUserType}</span>!`;
+                nameField.classList.add('hidden');
+                formSubmitButton.textContent = 'Login';
+                formToggleText.textContent = "Don't have an account? ";
+                formToggleButton.textContent = 'Sign Up';
+            } else {
+                modalTitle.textContent = 'Sign Up';
+                modalSubtitle.innerHTML = `Create your <span class="font-semibold text-white">${currentUserType}</span> account.`;
+                nameField.classList.remove('hidden');
+                formSubmitButton.textContent = 'Create Account';
+                formToggleText.textContent = 'Already have an account? ';
+                formToggleButton.textContent = 'Login';
+            }
+        }
+
+        // Authentication and Navigation
+        function handleAuth(event) {
+            event.preventDefault();
+            // In a real app, you would handle form submission to a backend here.
+            // For this demo, we'll just simulate a successful login/signup.
+            closeModal();
+            showDashboard(currentUserType);
+        }
+        
+        function showDashboard(userType) {
+            landingPage.classList.add('hidden');
+            studentDashboard.classList.add('hidden');
+            alumniDashboard.classList.add('hidden');
+            universityDashboard.classList.add('hidden');
+            
+            if (userType === 'Student') {
+                studentDashboard.classList.remove('hidden');
+                initStudentCharts();
+            } else if (userType === 'Alumni') {
+                alumniDashboard.classList.remove('hidden');
+            } else if (userType === 'University') {
+                universityDashboard.classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            landingPage.classList.remove('hidden');
+            studentDashboard.classList.add('hidden');
+            alumniDashboard.classList.add('hidden');
+            universityDashboard.classList.add('hidden');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('-translate-y-full');
+            mobileMenu.classList.toggle('opacity-0');
+            mobileMenu.classList.toggle('-z-10');
+        }
+
+        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+
+        // Student Dashboard: Charts
+        let placementChartInstance, engagementChartInstance;
+
+        function initStudentCharts() {
+            if (placementChartInstance) placementChartInstance.destroy();
+            if (engagementChartInstance) engagementChartInstance.destroy();
+
+            const placementCtx = document.getElementById('placementChart').getContext('2d');
+            placementChartInstance = new Chart(placementCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                    datasets: [{
+                        label: 'Placement %',
+                        data: [78, 85, 82, 88, 91, 95],
+                        backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                        borderColor: 'rgba(139, 92, 246, 1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { labels: { color: 'white' } } },
+                    scales: {
+                        y: { beginAtZero: false, ticks: { color: 'white' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+                        x: { ticks: { color: 'white' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+                    }
+                }
+            });
+
+            const engagementCtx = document.getElementById('engagementChart').getContext('2d');
+            engagementChartInstance = new Chart(engagementCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Tech', 'Finance', 'Healthcare', 'Marketing', 'Education', 'Consulting'],
+                    datasets: [{
+                        label: 'Active Alumni',
+                        data: [120, 80, 65, 50, 45, 90],
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.6)',
+                            'rgba(16, 185, 129, 0.6)',
+                            'rgba(239, 68, 68, 0.6)',
+                            'rgba(245, 158, 11, 0.6)',
+                            'rgba(99, 102, 241, 0.6)',
+                            'rgba(217, 70, 239, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(239, 68, 68, 1)',
+                            'rgba(245, 158, 11, 1)',
+                            'rgba(99, 102, 241, 1)',
+                            'rgba(217, 70, 239, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { ticks: { color: 'white' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+                        x: { ticks: { color: 'white' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+                    }
+                }
+            });
+        }
+
+        // Student Dashboard: Chatbot
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message === '') return;
+
+            // Display user message
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'flex justify-end';
+            userMessageDiv.innerHTML = `<div class="bg-blue-600 p-3 rounded-lg max-w-xs">${message}</div>`;
+            chatMessages.appendChild(userMessageDiv);
+
+            chatInput.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Simulate bot response
+            setTimeout(() => {
+                const botResponse = getBotResponse(message);
+                const botMessageDiv = document.createElement('div');
+                botMessageDiv.className = 'flex';
+                botMessageDiv.innerHTML = `<div class="bg-green-500/20 text-green-200 p-3 rounded-lg max-w-xs">${botResponse}</div>`;
+                chatMessages.appendChild(botMessageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function getBotResponse(userMessage) {
+            userMessage = userMessage.toLowerCase();
+            if (userMessage.includes('resume')) {
+                return "Of course! For resumes, focus on using action verbs and quantifying your achievements. A great resource is the STAR method (Situation, Task, Action, Result). Would you like me to provide an example?";
+            } else if (userMessage.includes('interview')) {
+                return "Great question! For interviews, practice common questions, research the company thoroughly, and prepare thoughtful questions to ask them. Confidence is key!";
+            } else if (userMessage.includes('career') || userMessage.includes('path')) {
+                return "Exploring career paths is exciting! I can connect you with alumni in fields you're interested in. What industries are you considering? Tech, finance, healthcare?";
+            } else if (userMessage.includes('hello') || userMessage.includes('hi')) {
+                return "Hello there! How can I assist with your career journey today?";
+            } else {
+                return "That's an interesting topic. Could you tell me more? I can also help with resumes, interviews, and networking with alumni.";
+            }
+        }
+    </script>
+</body>
+</html>
